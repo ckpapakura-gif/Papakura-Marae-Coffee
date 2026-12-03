@@ -1,0 +1,305 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Papakura Marae Coffee</title>
+<style>
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  padding: 24px 16px;
+  min-height: 100vh;
+  background: #f3f0e8;
+  color: #203b2c;
+  font-family: Arial, sans-serif;
+}
+
+.container {
+  max-width: 440px;
+  margin: 25px auto;
+  background: white;
+  border-radius: 18px;
+  padding: 28px 22px;
+  box-shadow: 0 5px 25px rgba(0,0,0,.08);
+}
+
+header {
+  text-align: center;
+  margin-bottom: 28px;
+}
+
+.logo {
+  font-size: 27px;
+  font-weight: bold;
+  letter-spacing: 1px;
+}
+
+.subtitle {
+  color: #718174;
+  margin-top: 8px;
+}
+
+.coffee {
+  background: #e8ede5;
+  border-radius: 14px;
+  padding: 25px;
+  text-align: center;
+}
+
+.coffee-icon { font-size: 55px; }
+
+.price {
+  font-size: 35px;
+  font-weight: bold;
+  margin: 10px;
+}
+
+.muted { color: #718174; }
+
+.quantity {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 30px;
+  margin: 25px 0;
+}
+
+.quantity button {
+  width: 48px;
+  height: 48px;
+  border: none;
+  border-radius: 50%;
+  background: #244b35;
+  color: white;
+  font-size: 25px;
+  cursor: pointer;
+}
+
+#quantity {
+  font-size: 28px;
+  font-weight: bold;
+}
+
+.total {
+  display: flex;
+  justify-content: space-between;
+  border-top: 1px solid #ddd;
+  padding-top: 20px;
+  font-size: 19px;
+}
+
+#total { font-weight: bold; }
+
+.main-button {
+  display: block;
+  width: 100%;
+  margin-top: 25px;
+  padding: 17px;
+  border: none;
+  border-radius: 10px;
+  background: #244b35;
+  color: white;
+  font-size: 17px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.main-button:disabled { opacity: .5; }
+
+.secondary-button {
+  width: 100%;
+  padding: 13px;
+  margin-top: 12px;
+  border: 1px solid #244b35;
+  border-radius: 9px;
+  background: white;
+  color: #244b35;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.hidden { display: none; }
+
+.details {
+  background: #f3f5f1;
+  border-radius: 12px;
+  padding: 18px;
+  margin-top: 18px;
+  line-height: 1.8;
+  overflow-wrap: anywhere;
+}
+
+footer {
+  text-align: center;
+  margin-top: 25px;
+  font-size: 13px;
+  color: #718174;
+}
+
+.notice {
+  background: #fff4dc;
+  padding: 12px;
+  border-radius: 8px;
+  font-size: 13px;
+  line-height: 1.5;
+  margin-top: 15px;
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+
+<header>
+  <div class="logo">PAPAKURA MARAE</div>
+  <div class="subtitle">Self-Service Coffee Station</div>
+</header>
+
+<section id="ordering">
+  <div class="coffee">
+    <div class="coffee-icon">☕</div>
+    <div class="price">$2.00</div>
+    <div class="muted">Per coffee</div>
+  </div>
+
+  <h3 style="text-align:center;margin-top:28px">
+    How many coffees would you like?
+  </h3>
+
+  <div class="quantity">
+    <button onclick="changeQuantity(-1)" aria-label="Decrease quantity">−</button>
+    <span id="quantity">1</span>
+    <button onclick="changeQuantity(1)" aria-label="Increase quantity">+</button>
+  </div>
+
+  <div class="total">
+    <span>Total</span>
+    <span id="total">$2.00 NZD</span>
+  </div>
+
+  <button class="main-button" onclick="showPayment()">
+    Continue to payment
+  </button>
+</section>
+
+<section id="payment" class="hidden">
+  <h2>Payment details</h2>
+  <p>Please make a bank transfer for the amount below.</p>
+
+  <div class="details">
+    <strong>Amount to pay:</strong>
+    <div id="paymentAmount" style="font-size:25px;font-weight:bold"></div>
+
+    <hr>
+
+    <strong>Bank:</strong> Westpac<br>
+    <strong>Account name:</strong>
+    <span id="accountName"></span><br>
+    <strong>Account number:</strong>
+    <span id="accountNumber"></span><br>
+    <strong>Particulars:</strong> COFFEE<br>
+    <strong>Code:</strong> MARAE<br>
+    <strong>Reference:</strong> COFFEE
+  </div>
+
+  <button class="main-button" onclick="copyDetails()">
+    Copy payment details
+  </button>
+
+  <div class="notice">
+    Open your banking app, enter the payment details and approve the transfer. Please check the amount before paying.
+  </div>
+
+  <button class="secondary-button" onclick="showThanks()">
+    I've made my payment
+  </button>
+
+  <button class="secondary-button" onclick="goBack()">
+    Go back
+  </button>
+</section>
+
+<section id="thanks" class="hidden" style="text-align:center">
+  <div style="font-size:55px">☕</div>
+  <h2>Ngā mihi!</h2>
+  <p>Thank you for supporting Papakura Marae and helping with our operational costs.</p>
+  <p class="muted">Please remember that this page does not verify payments automatically.</p>
+  <button class="main-button" onclick="restart()">Order another coffee</button>
+</section>
+
+<footer>
+  Papakura Marae<br>
+  Thank you for your support.
+</footer>
+</div>
+
+<script>
+// EDIT THESE DETAILS BEFORE PUBLISHING
+const BANK_ACCOUNT_NAME = "ENTER MARAE ACCOUNT NAME";
+const BANK_ACCOUNT_NUMBER = "ENTER MARAE ACCOUNT NUMBER";
+
+let quantity = 1;
+const price = 2;
+
+document.getElementById("accountName").textContent = BANK_ACCOUNT_NAME;
+document.getElementById("accountNumber").textContent = BANK_ACCOUNT_NUMBER;
+
+function updateTotal() {
+  document.getElementById("quantity").textContent = quantity;
+  document.getElementById("total").textContent =
+    "$" + (quantity * price).toFixed(2) + " NZD";
+}
+
+function changeQuantity(amount) {
+  quantity = Math.max(1, Math.min(50, quantity + amount));
+  updateTotal();
+}
+
+function showPayment() {
+  document.getElementById("ordering").classList.add("hidden");
+  document.getElementById("payment").classList.remove("hidden");
+  document.getElementById("paymentAmount").textContent =
+    "$" + (quantity * price).toFixed(2) + " NZD";
+}
+
+function goBack() {
+  document.getElementById("payment").classList.add("hidden");
+  document.getElementById("ordering").classList.remove("hidden");
+}
+
+function showThanks() {
+  document.getElementById("payment").classList.add("hidden");
+  document.getElementById("thanks").classList.remove("hidden");
+}
+
+function restart() {
+  quantity = 1;
+  updateTotal();
+  document.getElementById("thanks").classList.add("hidden");
+  document.getElementById("ordering").classList.remove("hidden");
+}
+
+async function copyDetails() {
+  const amount = "$" + (quantity * price).toFixed(2);
+  const details =
+    "Westpac\n" +
+    "Account name: " + BANK_ACCOUNT_NAME + "\n" +
+    "Account number: " + BANK_ACCOUNT_NUMBER + "\n" +
+    "Amount: " + amount + " NZD\n" +
+    "Particulars: COFFEE\n" +
+    "Code: MARAE\n" +
+    "Reference: COFFEE";
+
+  try {
+    await navigator.clipboard.writeText(details);
+    alert("Payment details copied!");
+  } catch (error) {
+    alert(details);
+  }
+}
+</script>
+</body>
+</html>
